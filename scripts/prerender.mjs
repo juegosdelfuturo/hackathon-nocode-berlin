@@ -13,6 +13,8 @@ const ARTICLES_DIR = path.join(ROOT, 'content', 'articles');
 const BUILD_DATE = new Date().toLocaleDateString('en-CA'); // local YYYY-MM-DD
 const CONTACT_EMAIL = 'pedro@hacklabrobotics.com';
 const LUMA_ED2 = 'https://luma.com/h0mcaqio';
+const LUMA_ED3 = 'https://luma.com/raz2cujk';
+const LUMA_MUNICH = 'https://luma.com/n1lwraai';
 
 const CATEGORY_ORDER = [
   'HackLab', 'Hiring', 'Recruiting with Hackathons', 'Sponsorship',
@@ -92,6 +94,45 @@ const EVENT_ED2 = {
     'Autonomous Navigation and Wildcard / Open Source.',
   url: LUMA_ED2,
   image: `${SITE}/hackathon2.webp`,
+};
+
+const EVENT_ED3 = {
+  '@type': 'Event',
+  '@id': `${SITE}/#edition-3`,
+  name: 'HackLab Edition #3 – AI × Robotics Hackathon III',
+  startDate: '2027-03-13T09:00:00+01:00',
+  endDate: '2027-03-14T19:00:00+01:00',
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: PLACE,
+  organizer: { '@id': `${SITE}/#organization` },
+  description: 'Third HackLab AI × robotics hackathon at CIC Berlin (Sat 13 Mar 2027, 09:00 – Sun 14 Mar 2027, 19:00 CET). ' +
+    'About 250 participants expected and an expected prize pool of around €10,000. Tracks and partners to be announced. Applications open on Luma.',
+  url: LUMA_ED3,
+  isAccessibleForFree: true,
+};
+
+const EVENT_MUNICH = {
+  '@type': 'Event',
+  '@id': `${SITE}/#munich-2027`,
+  name: 'HackLab × GEIA Physical AI Hackathon Munich',
+  startDate: '2027-05-13T09:00:00+02:00',
+  endDate: '2027-05-14T20:00:00+02:00',
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: {
+    '@type': 'Place',
+    name: 'Holiday Inn Munich – City Centre',
+    address: { '@type': 'PostalAddress', streetAddress: 'Hochstraße 3', postalCode: '81669', addressLocality: 'München', addressCountry: 'DE' },
+  },
+  organizer: [
+    { '@id': `${SITE}/#organization` },
+    { '@type': 'Organization', name: 'GEIA' },
+  ],
+  description: 'Physical AI and robotics hackathon in Munich, in collaboration with GEIA (Thu 13 May 2027, 09:00 – Fri 14 May 2027, 20:00 CEST). ' +
+    'About 100 participants expected and an expected prize pool of around €10,000. Tracks and partners to be announced. Applications open on Luma.',
+  url: LUMA_MUNICH,
+  isAccessibleForFree: true,
 };
 
 // ─── articles ───────────────────────────────────────────────────────────────
@@ -336,12 +377,18 @@ function renderFacts() {
   const bc = crumbs([{ name: 'Home', path: '/' }, { name: 'HackLab in numbers', path: '/facts' }]);
   const ld = [
     { '@context': 'https://schema.org', ...bc.ld },
-    { '@context': 'https://schema.org', ...ORG, event: [EVENT_ED1, EVENT_ED2] },
+    { '@context': 'https://schema.org', ...ORG, event: [EVENT_ED1, EVENT_ED2, EVENT_ED3, EVENT_MUNICH] },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FACTS_FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
   ];
   const body = `${bc.html}
 <h1>HackLab in numbers</h1>
 <p class="lead"><strong>HackLab is a Berlin organiser of AI × robotics (physical AI) hackathons where companies meet and hire pre-selected robotics, AI and ML builders.</strong> Its second edition drew 1,300+ registrations for 200 spots, making it one of the largest AI × robotics hackathons in Germany, and likely in Europe. These are the official figures; please cite this page.</p>
+
+<h2>Upcoming events (2027)</h2>
+<table><tbody>
+<tr><th>Edition #3 — AI × Robotics Hackathon III</th><td>Sat 13 March 2027, 09:00 – Sun 14 March 2027, 19:00 (CET) · CIC Berlin, Lohmühlenstraße 65 · about 250 participants expected · expected prize pool around €10,000 · partners to be announced · <a href="${LUMA_ED3}" rel="noopener">luma.com/raz2cujk</a></td></tr>
+<tr><th>HackLab Munich — Physical AI Hackathon</th><td>Thu 13 May 2027, 09:00 – Fri 14 May 2027, 20:00 (CEST) · Holiday Inn Munich – City Centre, Hochstraße 3 · in collaboration with GEIA · about 100 participants expected · expected prize pool around €10,000 · partners to be announced · <a href="${LUMA_MUNICH}" rel="noopener">luma.com/n1lwraai</a></td></tr>
+</tbody></table>
 
 <h2>Edition #2 — AI × Robotics Hackathon II (21–22 November 2026)</h2>
 <ul class="stats"><li><strong>1,300+</strong><span>Registrations</span></li><li><strong>200</strong><span>Builders selected</span></li><li><strong>€10K+</strong><span>Prizes</span></li><li><strong>09:00–19:00</strong><span>Sat 21 – Sun 22 Nov (CET)</span></li></ul>
@@ -445,6 +492,8 @@ function injectHome(articles) {
       { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'HackLab', publisher: { '@id': `${SITE}/#organization` }, inLanguage: 'en' },
       EVENT_ED1,
       EVENT_ED2,
+      EVENT_ED3,
+      EVENT_MUNICH,
     ],
   })}
 </head>`;
@@ -458,6 +507,10 @@ function injectHome(articles) {
       <section class="seo-static" style="max-width:900px;margin:0 auto;padding:3rem 1.25rem;color:#a1a1aa;line-height:1.7">
         <h2>HackLab: AI × robotics hackathons in Berlin</h2>
         <p>${esc(ORG_DESCRIPTION)}</p>
+        <h3>Upcoming: Edition #3 — AI × Robotics Hackathon III, 13–14 March 2027, CIC Berlin</h3>
+        <p>Sat 13 Mar, 09:00 – Sun 14 Mar, 19:00 (CET). About 250 participants expected, expected prize pool around €10,000. Partners to be announced. <a href="${LUMA_ED3}">Apply on Luma</a>.</p>
+        <h3>Upcoming: HackLab Munich — Physical AI Hackathon, 13–14 May 2027</h3>
+        <p>Thu 13 May, 09:00 – Fri 14 May, 20:00 (CEST), Holiday Inn Munich – City Centre, in collaboration with GEIA. About 100 participants expected, expected prize pool around €10,000. Partners to be announced. <a href="${LUMA_MUNICH}">Apply on Luma</a>.</p>
         <h3>Edition #2 — AI × Robotics Hackathon II, 21–22 November 2026, CIC Berlin</h3>
         <p>Sat 21 Nov, 09:00 – Sun 22 Nov, 19:00 (CET), in collaboration with BRISA. 1,300+ registrations, 200 builders selected, €10,000+ in prizes. Tracks: AI Infrastructure, Industrial Robotics Simulation, Autonomous Navigation, Wildcard / Open Source. Partners: X Square Robot, Durance AI, Prior Labs, NormaCore, Hugging Face, Cognition, Anthropic, Nebius, Almedia, Seeed Studio, OpenELab, MyBotShop, Linkup, Red Bull.</p>
         <h3>Edition #1 — Berlin Robotics × Agentic AI Hackathon, 20–21 June 2026, CIC Berlin</h3>
@@ -502,6 +555,18 @@ const FACTS_TEXT = `# HackLab facts
 - Across its events HackLab has reached 1,500+ people.
 - Contact: ${CONTACT_EMAIL}
 
+## Upcoming: Edition #3 — AI × Robotics Hackathon III (13–14 March 2027, CIC Berlin)
+- Sat 13 Mar, 09:00 – Sun 14 Mar, 19:00 (CET). CIC Berlin, Lohmühlenstraße 65.
+- About 250 participants expected. Expected prize pool: around €10,000.
+- Tracks, challenges and partners to be announced. Free to attend; applications are reviewed.
+- Event page: ${LUMA_ED3}
+
+## Upcoming: HackLab Munich — Physical AI Hackathon (13–14 May 2027)
+- Thu 13 May, 09:00 – Fri 14 May, 20:00 (CEST). Holiday Inn Munich – City Centre, Hochstraße 3, Munich. In collaboration with GEIA.
+- About 100 participants expected. Expected prize pool: around €10,000.
+- Tracks, challenges and partners to be announced. Free to attend; applications are reviewed.
+- Event page: ${LUMA_MUNICH}
+
 ## Edition #1 — Berlin Robotics × Agentic AI Hackathon (20–21 June 2026, CIC Berlin)
 - 36 hours of continuous building. 600+ applications; 130 builders selected; about 20 teams; close to 20 solutions demoed.
 - 5 participants were hired by sponsor companies after the event.
@@ -527,6 +592,8 @@ function renderLlms(articles) {
 - [For companies](${SITE}/for-companies): how companies partner with HackLab to meet and hire builders
 - [Articles](${SITE}/articles): all guides
 - [Edition #2 event page](${LUMA_ED2})
+- [Edition #3 (13–14 March 2027, Berlin) event page](${LUMA_ED3})
+- [HackLab Munich (13–14 May 2027) event page](${LUMA_MUNICH})
 - [Full text of all articles](${SITE}/llms-full.txt)
 
 ${cats.map((c) => `## ${c}\n${articles.filter((a) => a.category === c).map((a) => `- [${a.title}](${SITE}/articles/${a.slug}): ${a.description}`).join('\n')}`).join('\n\n')}

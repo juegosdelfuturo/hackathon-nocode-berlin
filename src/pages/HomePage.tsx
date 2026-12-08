@@ -1,4 +1,4 @@
-import { ArrowRight, Zap, Users, Trophy, FileText, MapPin } from 'lucide-react';
+import { ArrowRight, Zap, Users, Trophy, FileText, MapPin, Handshake } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
 type LegalKey = 'privacy' | 'cookies' | 'legal';
@@ -77,6 +77,32 @@ const EDITION2_TRACKS = [
   { name: 'Industrial Robotics Simulation', desc: 'Train and test in simulation, then bring it to real hardware.' },
   { name: 'Autonomous Navigation', desc: 'Perception, mapping and planning with real robots, including a Unitree Go2 EDU.' },
   { name: 'Wildcard / Open Source', desc: 'Your idea, your rules. Build anything at the edge of robotics and AI.' },
+];
+
+// Upcoming editions (dates, times and venues from Luma). Partners are not announced yet.
+const UPCOMING_EDITIONS = [
+  {
+    id: 'edition3',
+    tag: 'EDITION #3 • 13–14 MARCH 2027 • SAT 09:00 – SUN 19:00 (CET)',
+    title: 'AI × Robotics Hackathon III',
+    desc: 'The third HackLab edition, back at CIC Berlin. Almost two days of building on real robots and hardware: companies from all over the world bring their hardware, models and real challenges, and builders compete to solve them.',
+    venue: 'CIC Berlin',
+    venueDetail: 'Lohmühlenstraße 65 · 13 Mar 09:00 – 14 Mar 19:00',
+    expected: '250',
+    luma: 'https://luma.com/raz2cujk',
+    collab: null as string | null,
+  },
+  {
+    id: 'munich',
+    tag: 'HACKLAB MUNICH • 13–14 MAY 2027 • THU 09:00 – FRI 20:00 (CEST)',
+    title: 'Physical AI Hackathon Munich',
+    desc: 'The first HackLab hackathon in Munich, in collaboration with GEIA. Almost two days of building on real robots and hardware, with challenges brought by robotics and AI companies.',
+    venue: 'Munich',
+    venueDetail: 'Holiday Inn Munich – City Centre, Hochstraße 3 · 13 May 09:00 – 14 May 20:00',
+    expected: '100',
+    luma: 'https://luma.com/n1lwraai',
+    collab: 'GEIA' as string | null,
+  },
 ];
 
 export default function HomePage({ 
@@ -307,6 +333,59 @@ export default function HomePage({
             </div>
           </div>
         </div>
+        {/* Upcoming editions */}
+        {UPCOMING_EDITIONS.map(ev => (
+          <div key={ev.id} className="edition-widget edition-upcoming" style={{ marginTop: '2rem', position: 'relative', overflow: 'hidden' }}>
+            <div className="edition-upcoming-badge">APPLICATIONS OPEN</div>
+            <div className="brutal-stats-grid">
+              {/* Main Info */}
+              <div className="brutal-stat-cell brutal-col-span-2">
+                <span className="brutal-mono-tag" style={{ color: 'var(--accent)' }}>{ev.tag}</span>
+                <h3 className="brutal-stat-title">{ev.title}</h3>
+                <p className="brutal-stat-desc">{ev.desc}</p>
+              </div>
+              <div className="brutal-stat-cell">
+                <MapPin size={24} className="brutal-icon" />
+                <div className="brutal-stat-val">{ev.venue}</div>
+                <div className="brutal-stat-label">{ev.venueDetail}</div>
+              </div>
+
+              {/* Stats */}
+              <div className="brutal-stat-cell">
+                <Users size={24} className="brutal-icon" />
+                <div className="brutal-stat-val">{ev.expected}</div>
+                <div className="brutal-stat-label">Expected Participants</div>
+              </div>
+              <div className="brutal-stat-cell">
+                <Trophy size={24} className="brutal-icon" />
+                <div className="brutal-stat-val">~€10K</div>
+                <div className="brutal-stat-label">Expected Prize Pool</div>
+              </div>
+              <div className="brutal-stat-cell">
+                <Handshake size={24} className="brutal-icon" />
+                <div className="brutal-stat-val">TBA</div>
+                <div className="brutal-stat-label">Sponsors &amp; Partners</div>
+              </div>
+
+              {/* CTA */}
+              <div className="brutal-stat-cell" style={{ gridColumn: '1 / -1', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem', borderBottom: 'none' }}>
+                <p style={{ color: 'var(--muted)', fontSize: '0.9rem', margin: 0 }}>
+                  {ev.collab ? <>In collaboration with {ev.collab}. </> : null}Tracks, challenges and partners will be announced soon. Spots are limited and accepted participants are confirmed by email.
+                </p>
+                <a
+                  href={ev.luma}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="brutal-primary-btn"
+                  id={`signup-${ev.id}`}
+                  style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
+                >
+                  APPLY ON LUMA <ArrowRight size={18} />
+                </a>
+              </div>
+            </div>
+          </div>
+        ))}
       </section>
 
       {/* ─── PARTNERS MARQUEE ─── */}

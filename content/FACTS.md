@@ -38,6 +38,15 @@ names of participants, company names of hires, salaries, percentages, or process
   Cognition, Anthropic, Nebius, Almedia, Seeed Studio, OpenELab, MyBotShop, Linkup, Red Bull.
 - Event page: https://luma.com/h0mcaqio
 
+## Upcoming events (from Luma, 8 Dec 2026)
+- Edition #3 — AI × Robotics Hackathon III: Sat 13 March 2027, 09:00 – Sun 14 March 2027, 19:00 (CET),
+  CIC Berlin, Lohmühlenstraße 65. About 250 participants expected. Expected prize pool around €10,000.
+  Sponsors/partners: to be announced (none confirmed yet). Event page: https://luma.com/raz2cujk
+- HackLab Munich — Physical AI Hackathon, in collaboration with GEIA ("HackLab × GEIA"): Thu 13 May 2027, 09:00 –
+  Fri 14 May 2027, 20:00 (CEST), Holiday Inn Munich – City Centre, Hochstraße 3, Munich. About 100 participants
+  expected. Expected prize pool around €10,000. Sponsors/partners: to be announced. Event page: https://luma.com/n1lwraai
+- Always say "expected" / "around" for these numbers; never present them as results.
+
 ## Value for companies (only these claims)
 - Companies see candidates build working prototypes in 36–48 hours instead of reading CVs.
 - Participants are pre-selected (Ed. #1: 130 of 600+; Ed. #2: 200 of 1,300+).
@@ -47,6 +56,6 @@ names of participants, company names of hires, salaries, percentages, or process
 ## Things we do NOT know (never state)
 - Sponsorship prices, package names, cost per hire, retention of hires, which companies hired,
   judge names, winning teams, exact selection criteria, gender/nationality mix, attendee satisfaction.
-- Any date or city for a third edition.
+- Sponsors, tracks or prize breakdown for the 2027 events (not announced yet).
 - Internal/operational details a competitor could copy: funding, budget, how applications are reviewed,
   venue booking or prices, internal reports, logistics. Only the public headline facts above.
