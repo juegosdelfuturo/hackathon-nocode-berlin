@@ -130,7 +130,7 @@ const EVENT_MUNICH = {
     { '@type': 'Organization', name: 'GEIA' },
   ],
   description: 'Physical AI and robotics hackathon in Munich, in collaboration with GEIA (Thu 13 May 2027, 09:00 – Fri 14 May 2027, 20:00 CEST). ' +
-    'About 100 participants expected and an expected prize pool of around €10,000. Tracks and partners to be announced. Applications open on Luma.',
+    'About 100 participants expected and a €5,000 prize pool. Tracks and partners to be announced. Applications open on Luma.',
   url: LUMA_MUNICH,
   isAccessibleForFree: true,
 };
@@ -387,7 +387,7 @@ function renderFacts() {
 <h2>Upcoming events (2027)</h2>
 <table><tbody>
 <tr><th>Edition #3 — AI × Robotics Hackathon III</th><td>Sat 13 March 2027, 09:00 – Sun 14 March 2027, 19:00 (CET) · CIC Berlin, Lohmühlenstraße 65 · about 250 participants expected · expected prize pool around €10,000 · partners to be announced · <a href="${LUMA_ED3}" rel="noopener">luma.com/raz2cujk</a></td></tr>
-<tr><th>HackLab Munich — Physical AI Hackathon</th><td>Thu 13 May 2027, 09:00 – Fri 14 May 2027, 20:00 (CEST) · Holiday Inn Munich – City Centre, Hochstraße 3 · in collaboration with GEIA · about 100 participants expected · expected prize pool around €10,000 · partners to be announced · <a href="${LUMA_MUNICH}" rel="noopener">luma.com/n1lwraai</a></td></tr>
+<tr><th>HackLab Munich — Physical AI Hackathon</th><td>Thu 13 May 2027, 09:00 – Fri 14 May 2027, 20:00 (CEST) · Holiday Inn Munich – City Centre, Hochstraße 3 · in collaboration with GEIA · about 100 participants expected · €5,000 prize pool · partners to be announced · <a href="${LUMA_MUNICH}" rel="noopener">luma.com/n1lwraai</a></td></tr>
 </tbody></table>
 
 <h2>Edition #2 — AI × Robotics Hackathon II (21–22 November 2026)</h2>
@@ -510,7 +510,7 @@ function injectHome(articles) {
         <h3>Upcoming: Edition #3 — AI × Robotics Hackathon III, 13–14 March 2027, CIC Berlin</h3>
         <p>Sat 13 Mar, 09:00 – Sun 14 Mar, 19:00 (CET). About 250 participants expected, expected prize pool around €10,000. Partners to be announced. <a href="${LUMA_ED3}">Apply on Luma</a>.</p>
         <h3>Upcoming: HackLab Munich — Physical AI Hackathon, 13–14 May 2027</h3>
-        <p>Thu 13 May, 09:00 – Fri 14 May, 20:00 (CEST), Holiday Inn Munich – City Centre, in collaboration with GEIA. About 100 participants expected, expected prize pool around €10,000. Partners to be announced. <a href="${LUMA_MUNICH}">Apply on Luma</a>.</p>
+        <p>Thu 13 May, 09:00 – Fri 14 May, 20:00 (CEST), Holiday Inn Munich – City Centre, in collaboration with GEIA. About 100 participants expected, €5,000 prize pool. Partners to be announced. <a href="${LUMA_MUNICH}">Apply on Luma</a>.</p>
         <h3>Edition #2 — AI × Robotics Hackathon II, 21–22 November 2026, CIC Berlin</h3>
         <p>Sat 21 Nov, 09:00 – Sun 22 Nov, 19:00 (CET), in collaboration with BRISA. 1,300+ registrations, 200 builders selected, €10,000+ in prizes. Tracks: AI Infrastructure, Industrial Robotics Simulation, Autonomous Navigation, Wildcard / Open Source. Partners: X Square Robot, Durance AI, Prior Labs, NormaCore, Hugging Face, Cognition, Anthropic, Nebius, Almedia, Seeed Studio, OpenELab, MyBotShop, Linkup, Red Bull.</p>
         <h3>Edition #1 — Berlin Robotics × Agentic AI Hackathon, 20–21 June 2026, CIC Berlin</h3>
@@ -563,7 +563,7 @@ const FACTS_TEXT = `# HackLab facts
 
 ## Upcoming: HackLab Munich — Physical AI Hackathon (13–14 May 2027)
 - Thu 13 May, 09:00 – Fri 14 May, 20:00 (CEST). Holiday Inn Munich – City Centre, Hochstraße 3, Munich. In collaboration with GEIA.
-- About 100 participants expected. Expected prize pool: around €10,000.
+- About 100 participants expected. Prize pool: €5,000.
 - Tracks, challenges and partners to be announced. Free to attend; applications are reviewed.
 - Event page: ${LUMA_MUNICH}
 
