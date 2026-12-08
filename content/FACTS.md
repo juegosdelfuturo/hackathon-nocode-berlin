@@ -44,7 +44,7 @@ names of participants, company names of hires, salaries, percentages, or process
   Sponsors/partners: to be announced (none confirmed yet). Event page: https://luma.com/raz2cujk
 - HackLab Munich — Physical AI Hackathon, in collaboration with GEIA ("HackLab × GEIA"): Thu 13 May 2027, 09:00 –
   Fri 14 May 2027, 20:00 (CEST), Holiday Inn Munich – City Centre, Hochstraße 3, Munich. About 100 participants
-  expected. Expected prize pool around €10,000. Sponsors/partners: to be announced. Event page: https://luma.com/n1lwraai
+  expected. Prize pool: €5,000 (Pedro, 8 Dec 2026). Sponsors/partners: to be announced. Event page: https://luma.com/n1lwraai
 - Always say "expected" / "around" for these numbers; never present them as results.
 
 ## Value for companies (only these claims)

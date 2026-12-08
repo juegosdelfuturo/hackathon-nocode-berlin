@@ -89,6 +89,8 @@ const UPCOMING_EDITIONS = [
     venue: 'CIC Berlin',
     venueDetail: 'Lohmühlenstraße 65 · 13 Mar 09:00 – 14 Mar 19:00',
     expected: '250',
+    prize: '~€10K',
+    prizeLabel: 'Expected Prize Pool',
     luma: 'https://luma.com/raz2cujk',
     collab: null as string | null,
   },
@@ -100,6 +102,8 @@ const UPCOMING_EDITIONS = [
     venue: 'Munich',
     venueDetail: 'Holiday Inn Munich – City Centre, Hochstraße 3 · 13 May 09:00 – 14 May 20:00',
     expected: '100',
+    prize: '€5K',
+    prizeLabel: 'Prize Pool',
     luma: 'https://luma.com/n1lwraai',
     collab: 'GEIA' as string | null,
   },
@@ -358,8 +362,8 @@ export default function HomePage({
               </div>
               <div className="brutal-stat-cell">
                 <Trophy size={24} className="brutal-icon" />
-                <div className="brutal-stat-val">~€10K</div>
-                <div className="brutal-stat-label">Expected Prize Pool</div>
+                <div className="brutal-stat-val">{ev.prize}</div>
+                <div className="brutal-stat-label">{ev.prizeLabel}</div>
               </div>
               <div className="brutal-stat-cell">
                 <Handshake size={24} className="brutal-icon" />
