@@ -253,7 +253,7 @@ ${ld.map(jsonLd).join('\n')}
 <body>
 <header class="hdr"><div class="hdr-in">
 <a href="/" aria-label="HackLab home"><img src="/logos/hacklab.webp" alt="HackLab" width="112" height="56"></a>
-<nav aria-label="Main"><a href="/">Hackathons</a><a href="/#opportunities">Opportunities</a></nav>
+<nav aria-label="Main"><a href="/">Hackathons</a><a href="https://luma.com/hacklabrobotics">Events</a><a href="https://hacklabs.beehiiv.com/subscribe">Newsletter</a><a href="https://www.youtube.com/@hacklabrobotics">YouTube</a></nav>
 </div></header>
 <main${wide ? ' class="wide"' : ''}>
 ${body}
