@@ -245,11 +245,6 @@ export default function HomePage({
                 aria-hidden={i !== activeSlide}
               />
             ))}
-            <div className="hl-slide-shade" />
-            <div className="hl-slide-caption">
-              <span className="hl-slide-count">{pad(activeSlide + 1)} / {pad(slideCount)}</span>
-              <span key={activeSlide} className="hl-slide-text">{HERO_PHOTOS[activeSlide].caption}</span>
-            </div>
             <button className="hl-slide-arrow hl-prev" onClick={() => goTo(activeSlide - 1)} aria-label="Previous photo">
               <ChevronLeft size={22} />
             </button>
