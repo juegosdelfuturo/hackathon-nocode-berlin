@@ -1,12 +1,63 @@
-import { ArrowRight, Zap, Users, Trophy, FileText, MapPin, Handshake } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { ArrowRight, Zap, Users, Trophy, FileText, MapPin, Handshake, ChevronLeft, ChevronRight, X, CalendarDays, Mail, Youtube } from 'lucide-react';
+import { useState, useEffect, useCallback } from 'react';
 
 type LegalKey = 'privacy' | 'cookies' | 'legal';
 
-const HACKATHON_PHOTOS = [
-  { src: '/hackathon1.webp', caption: 'Participants listening to keynote presentations' },
-  { src: '/hackathon2.webp', caption: 'Teams working on robotics hardware' },
-  { src: '/hackathon3.webp', caption: 'Late-night hacking sessions in full swing' },
+// Edition #2 photos (21–22 Nov 2026, CIC Berlin). Files in /public/photos/ed2: <id>.webp (1600px) and <id>-sm.webp (800px).
+const HERO_PHOTOS = [
+  { id: '00407', caption: 'Edition #2: the full crowd on Sunday evening' },
+  { id: '09489', caption: 'Saturday night, every table still building' },
+  { id: '09440', caption: 'Robot arms on the hacking floor' },
+  { id: '09851', caption: 'The Unitree Go2 EDU, ready for the teams' },
+  { id: '09288', caption: 'Assembling a robot hand' },
+  { id: '09267', caption: 'Teams debugging together' },
+  { id: '08586', caption: 'Saturday 09:00: the queue outside CIC Berlin' },
+  { id: '00271', caption: 'First place on stage' },
+];
+
+const GALLERY_PHOTOS = [
+  { id: '09810', alt: 'A robot gripper holding a can' },
+  { id: '09433', alt: 'A team testing their robot arm' },
+  { id: '09834', alt: 'A robot arm sorting coloured blocks' },
+  { id: '09383', alt: 'Participants taking a break at the table' },
+  { id: '09291', alt: 'Two builders calibrating a robot' },
+  { id: '09741', alt: 'A participant working next to a robot arm' },
+  { id: '09171', alt: 'Opening talk: what will you make a robot do this weekend?' },
+  { id: '09213', alt: 'Long tables of participants coding' },
+  { id: '09272', alt: 'A team gathered around their hardware' },
+  { id: '09557', alt: 'Three participants with their laptop' },
+  { id: '00426', alt: 'Organisers in front of the partners screen' },
+  { id: '00200', alt: 'A winning team on stage' },
+  { id: '09466', alt: 'Robot arms lined up on the table' },
+];
+
+const photoSrc = (id: string, small = false) => `/photos/ed2/${id}${small ? '-sm' : ''}.webp`;
+
+const STAY_LINKS = [
+  {
+    id: 'luma',
+    tag: 'EVENTS',
+    title: 'Upcoming hackathons',
+    desc: 'Every HackLab edition is published on our Luma calendar. Follow it to get new dates first.',
+    cta: 'OPEN LUMA CALENDAR',
+    href: 'https://luma.com/hacklabrobotics',
+  },
+  {
+    id: 'newsletter',
+    tag: 'NEWSLETTER',
+    title: 'Physical AI in your inbox',
+    desc: 'Event announcements, results and robotics news from the HackLab community.',
+    cta: 'SUBSCRIBE',
+    href: 'https://hacklabs.beehiiv.com/subscribe',
+  },
+  {
+    id: 'youtube',
+    tag: 'YOUTUBE · LAUNCHING SOON',
+    title: 'The HackLab channel',
+    desc: 'Interviews with robotics founders, hackathon recaps and the builds behind the demos.',
+    cta: 'SUBSCRIBE ON YOUTUBE',
+    href: 'https://www.youtube.com/@hacklabrobotics',
+  },
 ];
 
 const PARTNER_LOGOS = [
@@ -117,13 +168,34 @@ export default function HomePage({
   onRegisterClick: () => void;
 }) {
   const [activeSlide, setActiveSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [lightbox, setLightbox] = useState<number | null>(null);
+  const slideCount = HERO_PHOTOS.length;
+
+  const goTo = useCallback((i: number) => setActiveSlide((i + slideCount) % slideCount), [slideCount]);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveSlide(prev => (prev + 1) % HACKATHON_PHOTOS.length);
-    }, 4000);
-    return () => clearInterval(timer);
-  }, []);
+    if (paused) return;
+    const timer = setTimeout(() => setActiveSlide(prev => (prev + 1) % slideCount), 5000);
+    return () => clearTimeout(timer);
+  }, [activeSlide, paused, slideCount]);
+
+  useEffect(() => {
+    if (lightbox === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightbox(null);
+      if (e.key === 'ArrowRight') setLightbox(i => (i === null ? i : (i + 1) % GALLERY_PHOTOS.length));
+      if (e.key === 'ArrowLeft') setLightbox(i => (i === null ? i : (i - 1 + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length));
+    };
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [lightbox]);
+
+  const pad = (n: number) => String(n).padStart(2, '0');
 
   return (
     <div className="brutal-wrapper">
@@ -133,14 +205,14 @@ export default function HomePage({
         {/* Left: Text Content */}
         <div className="brutal-hero-content">
           <h1 className="brutal-huge-title">
-            THE BEST<br />
-            <span className="brutal-accent-text">ROBOTICS COMPETITIONS</span><br />
+            AI × ROBOTICS<br />
+            <span className="brutal-accent-text">HACKATHONS</span><br />
             FOR COMPANIES
           </h1>
 
           <div className="brutal-hero-bottom">
             <p className="brutal-lead-text">
-              We organize high-impact robotics competitions where top engineers, designers, and innovators solve real-world challenges for leading tech companies. Join us to discover breakthrough solutions and elite talent.
+              HackLab runs one of the largest AI × robotics hackathons in Germany, and likely in Europe. Engineers, researchers and designers spend a weekend solving real-world challenges set by leading tech companies.
             </p>
             <button className="brutal-primary-btn" onClick={onRegisterClick}>
               JOIN THE COMMUNITY <ArrowRight size={20} />
@@ -148,30 +220,53 @@ export default function HomePage({
           </div>
         </div>
 
-        {/* Right: Carousel */}
+        {/* Right: Slideshow */}
         <div className="brutal-hero-carousel">
-          <div className="brutal-image-wrapper">
-            <img
-              src={HACKATHON_PHOTOS[activeSlide].src}
-              alt={HACKATHON_PHOTOS[activeSlide].caption}
-              className="brutal-hero-img"
-              width={771}
-              height={285}
-              fetchPriority={activeSlide === 0 ? 'high' : 'auto'}
-              decoding="async"
-            />
-            <div className="brutal-image-caption">
-              {HACKATHON_PHOTOS[activeSlide].caption}
-            </div>
-          </div>
-          <div className="brutal-carousel-controls">
-            {HACKATHON_PHOTOS.map((photo, i) => (
-              <button
-                key={i}
-                onClick={() => setActiveSlide(i)}
-                className={`brutal-dot ${i === activeSlide ? 'active' : ''}`}
-                aria-label={`Go to slide ${i + 1}: ${photo.caption}`}
+          <div
+            className="hl-slideshow"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            aria-roledescription="carousel"
+            aria-label="Photos from HackLab Edition #2"
+          >
+            {HERO_PHOTOS.map((photo, i) => (
+              <img
+                key={photo.id}
+                src={photoSrc(photo.id)}
+                srcSet={`${photoSrc(photo.id, true)} 800w, ${photoSrc(photo.id)} 1600w`}
+                sizes="(max-width: 900px) 100vw, 45vw"
+                alt={photo.caption}
+                className={`hl-slide ${i === activeSlide ? 'is-active' : ''}`}
+                width={1600}
+                height={1067}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                fetchPriority={i === 0 ? 'high' : 'auto'}
+                decoding="async"
+                aria-hidden={i !== activeSlide}
               />
+            ))}
+            <div className="hl-slide-shade" />
+            <div className="hl-slide-caption">
+              <span className="hl-slide-count">{pad(activeSlide + 1)} / {pad(slideCount)}</span>
+              <span key={activeSlide} className="hl-slide-text">{HERO_PHOTOS[activeSlide].caption}</span>
+            </div>
+            <button className="hl-slide-arrow hl-prev" onClick={() => goTo(activeSlide - 1)} aria-label="Previous photo">
+              <ChevronLeft size={22} />
+            </button>
+            <button className="hl-slide-arrow hl-next" onClick={() => goTo(activeSlide + 1)} aria-label="Next photo">
+              <ChevronRight size={22} />
+            </button>
+          </div>
+          <div className="hl-progress">
+            {HERO_PHOTOS.map((photo, i) => (
+              <button
+                key={photo.id}
+                onClick={() => goTo(i)}
+                className={`hl-progress-bar ${i === activeSlide ? 'is-active' : ''} ${i < activeSlide ? 'is-done' : ''} ${paused ? 'is-paused' : ''}`}
+                aria-label={`Go to photo ${i + 1}: ${photo.caption}`}
+              >
+                <span key={i === activeSlide ? `a${activeSlide}` : 'x'} />
+              </button>
             ))}
           </div>
         </div>
@@ -182,7 +277,7 @@ export default function HomePage({
         <div style={{ maxWidth: '900px', margin: '0 auto', textAlign: 'center' }}>
           <h2 className="brutal-mono-title" style={{ color: 'var(--accent)', marginBottom: '1.5rem', fontSize: '1.5rem' }}>ABOUT HACKLAB ROBOTICS</h2>
           <p style={{ fontFamily: 'var(--font-sans)', fontSize: '1.25rem', lineHeight: '1.8', color: 'var(--muted)', margin: 0 }}>
-            <strong style={{ color: 'var(--fg)' }}>HackLab Robotics</strong> organizes the premier robotics competitions for companies. We connect elite hardware engineers, software developers, and product designers to solve complex, real-world physical AI challenges for industry leaders. If you are looking to discover breakthrough solutions, push the boundaries of embodied AI, or recruit top-tier talent in the robotics space, HackLab is the ultimate proving ground.
+            <strong style={{ color: 'var(--fg)' }}>HackLab Robotics</strong> organizes AI × robotics hackathons for companies. Hardware engineers, software developers, researchers and product designers work on real-world physical AI challenges set by industry partners, and go from idea to a working demo in a single weekend.
           </p>
         </div>
       </section>
@@ -249,14 +344,14 @@ export default function HomePage({
         {/* Edition #2 */}
         <div className="edition-widget edition-upcoming" style={{ marginTop: '2rem', position: 'relative', overflow: 'hidden' }}>
           {/* Upcoming glow badge */}
-          <div className="edition-upcoming-badge">APPLICATIONS CLOSED</div>
+          <div className="edition-upcoming-badge edition-done-badge">COMPLETED</div>
           <div className="brutal-stats-grid">
             {/* Main Info */}
             <div className="brutal-stat-cell brutal-col-span-2">
               <span className="brutal-mono-tag" style={{ color: 'var(--accent)' }}>EDITION #2 • 21–22 NOVEMBER 2026 • SAT 09:00 – SUN 19:00 (CET)</span>
               <h3 className="brutal-stat-title">AI × Robotics Hackathon II</h3>
               <p className="brutal-stat-desc">
-                At CIC Berlin, in collaboration with BRISA. Teams build on robot arms, robot sets and a Unitree Go2 EDU, with free credits from every technology partner and <strong>€10,000+ in prizes</strong> (cash, hardware &amp; more).
+                At CIC Berlin, in collaboration with BRISA. Teams built on robot arms, robot sets and a Unitree Go2 EDU, with free credits from every technology partner and <strong>€10,000+ in prizes</strong> (cash, hardware &amp; more).
               </p>
             </div>
             <div className="brutal-stat-cell">
@@ -322,7 +417,7 @@ export default function HomePage({
             {/* CTA */}
             <div className="brutal-stat-cell" style={{ gridColumn: '1 / -1', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem', borderBottom: 'none' }}>
               <p style={{ color: 'var(--muted)', fontSize: '0.9rem', margin: 0 }}>
-                Applications are closed and selected builders have been notified. Not selected? Spots always open up on the day: come to the venue early on Saturday.
+                Edition #2 is over. Thanks to every builder, mentor and partner who made it happen. The next editions are open for applications below.
               </p>
               <a
                 href="https://luma.com/h0mcaqio"
@@ -337,6 +432,23 @@ export default function HomePage({
             </div>
           </div>
         </div>
+        {/* Edition #2 gallery */}
+        <div className="hl-gallery-block">
+          <div className="hl-gallery-head">
+            <span className="brutal-mono-tag">EDITION #2 IN PHOTOS</span>
+            <h3 className="brutal-stat-title" style={{ margin: 0 }}>A weekend at CIC Berlin</h3>
+          </div>
+          <ul className="hl-gallery">
+            {GALLERY_PHOTOS.map((photo, i) => (
+              <li key={photo.id} className={i === 0 ? 'hl-gallery-big' : undefined}>
+                <button onClick={() => setLightbox(i)} aria-label={`Open photo: ${photo.alt}`}>
+                  <img src={photoSrc(photo.id, true)} alt={photo.alt} width={800} height={533} loading="lazy" decoding="async" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         {/* Upcoming editions */}
         {UPCOMING_EDITIONS.map(ev => (
           <div key={ev.id} className="edition-widget edition-upcoming" style={{ marginTop: '2rem', position: 'relative', overflow: 'hidden' }}>
@@ -430,6 +542,36 @@ export default function HomePage({
         </div>
       </section>
 
+      {/* ─── STAY IN THE LOOP ─── */}
+      <section className="hl-stay" id="stay">
+        <h2>STAY IN THE LOOP</h2>
+        <div className="hl-stay-grid">
+          {STAY_LINKS.map(link => {
+            const Icon = link.id === 'luma' ? CalendarDays : link.id === 'newsletter' ? Mail : Youtube;
+            return (
+              <a key={link.id} id={`stay-${link.id}`} href={link.href} target="_blank" rel="noopener noreferrer" className="hl-stay-card">
+                <Icon size={26} className="brutal-icon" />
+                <span className="brutal-mono-tag">{link.tag}</span>
+                <h3>{link.title}</h3>
+                <p>{link.desc}</p>
+                <span className="hl-stay-cta">{link.cta} <ArrowRight size={16} /></span>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Lightbox */}
+      {lightbox !== null && (
+        <div className="hl-lightbox" onClick={() => setLightbox(null)} role="dialog" aria-modal="true" aria-label={GALLERY_PHOTOS[lightbox].alt}>
+          <img src={photoSrc(GALLERY_PHOTOS[lightbox].id)} alt={GALLERY_PHOTOS[lightbox].alt} onClick={e => e.stopPropagation()} />
+          <button className="hl-lightbox-close" onClick={() => setLightbox(null)} aria-label="Close"><X size={26} /></button>
+          <button className="hl-slide-arrow hl-prev" onClick={e => { e.stopPropagation(); setLightbox((lightbox - 1 + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length); }} aria-label="Previous photo"><ChevronLeft size={26} /></button>
+          <button className="hl-slide-arrow hl-next" onClick={e => { e.stopPropagation(); setLightbox((lightbox + 1) % GALLERY_PHOTOS.length); }} aria-label="Next photo"><ChevronRight size={26} /></button>
+          <div className="hl-lightbox-caption">{pad(lightbox + 1)} / {pad(GALLERY_PHOTOS.length)} · {GALLERY_PHOTOS[lightbox].alt}</div>
+        </div>
+      )}
+
       {/* Footer */}
       <footer className="brutal-footer">
         <div className="brutal-footer-inner">
@@ -437,6 +579,9 @@ export default function HomePage({
             <button onClick={() => onLegalClick('privacy')}>Privacy Policy</button>
             <button onClick={() => onLegalClick('cookies')}>Cookies Policy</button>
             <button onClick={() => onLegalClick('legal')}>Legal Notice</button>
+            <a href="https://luma.com/hacklabrobotics" target="_blank" rel="noopener noreferrer">Luma</a>
+            <a href="https://hacklabs.beehiiv.com/subscribe" target="_blank" rel="noopener noreferrer">Newsletter</a>
+            <a href="https://www.youtube.com/@hacklabrobotics" target="_blank" rel="noopener noreferrer">YouTube</a>
             <a href="mailto:pedro@hacklabrobotics.com?subject=HackLab%20enquiry">Contact</a>
           </div>
           <div className="brutal-footer-copy">

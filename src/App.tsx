@@ -4,13 +4,18 @@ import HomePage from './pages/HomePage';
 import { LEGAL_CONTENT, type LegalKey } from './data/legalContent';
 
 // Lazy-load heavy pages that are not needed on first paint
-const OpportunitiesPage = lazy(() => import('./pages/OpportunitiesPage'));
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
 const LoginModal = lazy(() => import('./components/LoginModal'));
 const RegistrationModal = lazy(() => import('./components/RegistrationModal'));
 
 
-type Page = 'home' | 'opportunities' | 'admin';
+type Page = 'home' | 'admin';
+
+const EXTERNAL_NAV = [
+  { label: 'Events', href: 'https://luma.com/hacklabrobotics' },
+  { label: 'Newsletter', href: 'https://hacklabs.beehiiv.com/subscribe' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@hacklabrobotics' },
+];
 
 interface AuthUser { email: string; }
 
@@ -37,9 +42,11 @@ function PlatformHeader({
           <a href="/" className={`platform-nav-link ${currentPage === 'home' ? 'active' : ''}`} onClick={(e) => { e.preventDefault(); onNavigate('home'); }}>
             Hackathons
           </a>
-          <a href="/#opportunities" className={`platform-nav-link ${currentPage === 'opportunities' ? 'active' : ''}`} onClick={(e) => { e.preventDefault(); onNavigate('opportunities'); }}>
-            Opportunities
-          </a>
+          {EXTERNAL_NAV.map(l => (
+            <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="platform-nav-link">
+              {l.label}
+            </a>
+          ))}
         </nav>
 
         <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
@@ -53,7 +60,9 @@ function PlatformHeader({
       {mobileOpen && (
         <div className="mobile-menu">
           <a href="/" className="mobile-menu-item" onClick={(e) => { e.preventDefault(); onNavigate('home'); setMobileOpen(false); }}>Hackathons</a>
-          <a href="/#opportunities" className="mobile-menu-item" onClick={(e) => { e.preventDefault(); onNavigate('opportunities'); setMobileOpen(false); }}>Opportunities</a>
+          {EXTERNAL_NAV.map(l => (
+            <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="mobile-menu-item" onClick={() => setMobileOpen(false)}>{l.label}</a>
+          ))}
         </div>
       )}
     </header>
@@ -87,7 +96,8 @@ const App: React.FC = () => {
       window.location.replace('/articles');
       return 'home';
     }
-    if (window.location.hash === '#opportunities') return 'opportunities';
+    // The old Opportunities (jobs / hiring) page was removed: send old links to the home page
+    if (window.location.hash === '#opportunities') history.replaceState(null, '', '/');
     return 'home';
   };
 
@@ -184,11 +194,6 @@ const App: React.FC = () => {
         />
       )}
       
-      {currentPage === 'opportunities' && (
-        <Suspense fallback={null}>
-          <OpportunitiesPage onLegalClick={setActiveLegalDoc} />
-        </Suspense>
-      )}
 
       {currentPage === 'admin' && (
         isAdmin || authUser
